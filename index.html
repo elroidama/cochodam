@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CochoDam (@cochodam) — Pre-Order Home Bakery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FAF4D8;
+      --cream-card: #FFFDF5;
+      --cocoa: #593421;
+      --cocoa-dark: #3E2214;
+      --cocoa-soft: #8A6552;
+      --periwinkle: #9BB0D4;
+      --gold: #D99B26;
+      --green: #2E7D32;
+      --red: #B71C1C;
+      --border: #E5D8B0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--cocoa);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .brand-font { font-family: 'Fredoka', sans-serif; }
+
+    /* Hero Header */
+    .hero-banner {
+      position: relative;
+      background-color: var(--cream);
+      background-image: repeating-linear-gradient(
+        90deg,
+        var(--periwinkle) 0px,
+        var(--periwinkle) 28px,
+        var(--cream) 28px,
+        var(--cream) 56px
+      );
+      padding: 28px 16px 36px;
+      text-align: center;
+      border-bottom: 3px solid var(--border);
+    }
+    .sound-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--cream-card);
+      border: 2px solid var(--cocoa);
+      color: var(--cocoa);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 var(--cocoa);
+      z-index: 10;
+    }
+    .logo-oval {
+      display: inline-block;
+      background: var(--cream);
+      border: 6px solid var(--periwinkle);
+      box-shadow: 0 0 0 3px var(--cocoa), 0 8px 20px rgba(89, 52, 33, 0.15);
+      border-radius: 50% / 45%;
+      padding: 18px 38px;
+      cursor: pointer;
+      user-select: none;
+      animation: floatLogo 3.5s ease-in-out infinite;
+      transition: transform 0.15s ease;
+    }
+    .logo-oval:active { transform: scale(0.95); }
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .logo-beans { font-size: 28px; line-height: 1; margin-bottom: 4px; }
+    .logo-title {
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--cocoa);
+      letter-spacing: -0.5px;
+      text-shadow: 1px 2px 0px #D4B499;
+    }
+    .logo-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cocoa-soft);
+      margin-top: 2px;
+    }
+    .tagline-pill {
+      display: inline-block;
+      margin-top: 14px;
+      background: var(--cream-card);
+      border: 2px solid var(--cocoa);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cocoa);
+    }
+
+    /* PO Status Ribbon */
+    .po-ribbon {
+      max-width: 960px;
+      margin: 18px auto 8px;
+      padding: 0 16px;
+    }
+    .po-box {
+      background: var(--cream-card);
+      border: 2px solid var(--cocoa);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 0 rgba(89, 52, 33, 0.12);
+    }
+    .status-badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .status-open { background: #E8F5E9; color: var(--green); border: 1.5px solid var(--green); }
+    .status-closed { background: #FFEBEE; color: var(--red); border: 1.5px solid var(--red); }
+    .status-upcoming { background: #FFF8E1; color: #B26A00; border: 1.5px solid #B26A00; }
+
+    /* Product Grid */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px 110px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 12px;
+    }
+    .card {
+      background: var(--cream-card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: fadeUp 0.4s ease both;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(89, 52, 33, 0.1);
+      border-color: var(--cocoa);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card.locked { opacity: 0.72; }
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--gold);
+      color: #FFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      z-index: 2;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .card-badge.soon { background: #757575; }
+    .card-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      background: #F4EAD2;
+      border: 1.5px dashed #D3C196;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .pastry-art {
+      font-size: 64px;
+      filter: drop-shadow(0 6px 8px rgba(89, 52, 33, 0.18));
+    }
+    .card-title { font-size: 17px; font-weight: 700; color: var(--cocoa); }
+    .card-desc { font-size: 12.5px; color: var(--cocoa-soft); margin: 4px 0 10px; line-height: 1.4; }
+    .card-price { font-size: 16px; font-weight: 700; color: var(--cocoa-dark); margin-bottom: 10px; }
+
+    .btn-row { display: flex; gap: 8px; align-items: center; }
+    .btn-primary {
+      flex: 1;
+      background: var(--cocoa);
+      color: #FFF;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn-primary:hover { background: var(--cocoa-dark); }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-primary:disabled {
+      background: #BDB5A5;
+      color: #5C564B;
+      cursor: not-allowed;
+    }
+    .qty-box {
+      display: flex;
+      align-items: center;
+      border: 2px solid var(--cocoa);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #FFF;
+    }
+    .qty-btn {
+      background: transparent;
+      border: none;
+      width: 30px;
+      height: 34px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--cocoa);
+      cursor: pointer;
+    }
+    .qty-val { min-width: 24px; text-align: center; font-weight: 700; font-size: 13px; }
+
+    /* Floating Cart */
+    .floating-cart {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--cocoa);
+      color: #FFF;
+      border: 2px solid var(--cream);
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 8px 24px rgba(62, 34, 20, 0.35);
+      cursor: pointer;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s;
+    }
+    .floating-cart.bounce { animation: cartBounce 0.35s ease; }
+    @keyframes cartBounce {
+      0%, 100% { transform: scale(1); }
+      40% { transform: scale(1.12); }
+      70% { transform: scale(0.96); }
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(36, 20, 11, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-card {
+      background: var(--cream-card);
+      border: 2.5px solid var(--cocoa);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      position: relative;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .close-btn {
+      background: var(--cream);
+      border: 1.5px solid var(--cocoa);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--cocoa);
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #CBB994;
+      background: #FFF;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--cocoa);
+    }
+    .form-control:focus { outline: none; border-color: var(--cocoa); }
+
+    /* QRIS Box */
+    .qris-frame {
+      background: #FFF;
+      border: 2px solid #00AED6;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin: 12px 0;
+    }
+    .qris-img-box {
+      width: 220px;
+      height: 220px;
+      margin: 10px auto;
+      border: 1.5px solid #E0E0E0;
+      border-radius: 12px;
+      padding: 8px;
+      background: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qris-img-box img, .qris-img-box svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .timer-pill {
+      display: inline-block;
+      background: #FFEBEE;
+      color: var(--red);
+      border: 1.5px solid var(--red);
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    /* Confetti & Checkmark Pop */
+    .check-pop {
+      display: inline-block;
+      font-size: 52px;
+      animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.2); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .confetti-piece {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      top: -10px;
+      z-index: 200;
+      pointer-events: none;
+      animation: confettiFall 2.4s linear forwards;
+    }
+    @keyframes confettiFall {
+      to { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Receipt & IG Button */
+    .receipt-preview {
+      background: var(--cream);
+      border: 1.5px dashed var(--cocoa);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+      line-height: 1.45;
+      margin: 12px 0;
+      color: var(--cocoa-dark);
+    }
+    .btn-ig {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 14px;
+      color: #FFF;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      background: linear-gradient(45deg, #833AB4, #FD1D1D, #F77737);
+      box-shadow: 0 4px 14px rgba(253, 29, 29, 0.3);
+    }
+    .btn-green {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 14px;
+      background: var(--green);
+      color: #FFF;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    /* Admin Dashboard */
+    .admin-panel {
+      display: none;
+      max-width: 960px;
+      margin: 20px auto 60px;
+      padding: 0 16px;
+    }
+    .admin-panel.active { display: block; }
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--cocoa);
+      background: var(--cream-card);
+      color: var(--cocoa);
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--cocoa); color: #FFF; }
+    .admin-card {
+      background: var(--cream-card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .stat-box small { font-size: 11px; color: var(--cocoa-soft); font-weight: 700; }
+    .stat-box div { font-size: 18px; font-weight: 700; margin-top: 4px; }
+    .order-item {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #FFF;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      color: var(--cocoa-soft);
+      border-top: 2px dashed var(--border);
+    }
+    footer a { color: var(--cocoa); font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <!-- HERO HEADER -->
+  <header class="hero-banner">
+    <button class="sound-btn" id="soundToggle" title="Suara Efek">🔊</button>
+    <div class="logo-oval" id="secretLogoTrigger">
+      <div class="logo-beans">🤎🍫🥐</div>
+      <div class="logo-title brand-font">CochoDam</div>
+      <div class="logo-sub">@cochodam • home bakery</div>
+    </div>
+    <br />
+    <div class="tagline-pill">Pre-Order Now! Freshly baked with love.</div>
+  </header>
+
+  <!-- BUYER VIEW -->
+  <main id="buyerView">
+    <section class="po-ribbon">
+      <div class="po-box">
+        <div>
+          <div style="font-weight:700; font-size:15px;" id="poBatchTitle">PO BATCH #1 — COCHODAM</div>
+          <div style="font-size:12.5px; color:var(--cocoa-soft); margin-top:2px;" id="poScheduleText">
+            Memuat jadwal PO terbaru...
+          </div>
+        </div>
+        <span class="status-badge status-open" id="poStatusBadge">MEMUAT...</span>
+      </div>
+    </section>
+
+    <section class="container">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 style="font-size:20px;">Menu Pre-Order</h2>
+        <span style="font-size:12px; color:var(--cocoa-soft);">📍 Pickup: UGM — Sekitar Jl. Sosiohumaniora</span>
+      </div>
+      <div class="grid" id="productGrid"></div>
+    </section>
+  </main>
+
+  <!-- ADMIN / SELLER VIEW (HIDDEN BY DEFAULT) -->
+  <section class="admin-panel" id="adminView">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+      <div>
+        <h2 style="font-size:22px;">Dashboard Penjual CochoDam</h2>
+        <small id="syncIndicator" style="color:var(--cocoa-soft);">Status Sync: Terhubung ke Google Sheets</small>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="tab-btn" onclick="syncFromCloud(true)">🔄 Refresh Data</button>
+        <button class="tab-btn" style="background:var(--cocoa); color:#FFF;" onclick="exitAdminMode()">← Mode Pembeli</button>
+      </div>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="tab-btn active" onclick="switchAdminTab('orders', this)">📦 Pesanan Masuk</button>
+      <button class="tab-btn" onclick="switchAdminTab('schedule', this)">🗓️ Jadwal PO &amp; Menu</button>
+      <button class="tab-btn" onclick="switchAdminTab('finance', this)">💰 Keuangan &amp; Produksi</button>
+    </div>
+
+    <!-- TAB 1: ORDERS -->
+    <div id="tab-orders" class="admin-card">
+      <h3 style="margin-bottom:10px;">Daftar Pesanan Terpusat</h3>
+      <div id="adminOrdersList"><p style="font-size:13px; color:var(--cocoa-soft);">Belum ada pesanan masuk.</p></div>
+    </div>
+
+    <!-- TAB 2: SCHEDULE & MENU -->
+    <div id="tab-schedule" class="admin-card" style="display:none;">
+      <h3 style="margin-bottom:12px;">Pengaturan Jadwal Open &amp; Close PO</h3>
+      <div class="form-group">
+        <label>Nama / Nomor Batch PO</label>
+        <input type="text" id="cfgBatchName" class="form-control" placeholder="Contoh: PO BATCH #1 — COCHODAM">
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div class="form-group">
+          <label>Tanggal &amp; Jam OPEN PO</label>
+          <input type="datetime-local" id="cfgOpenDate" class="form-control">
+        </div>
+        <div class="form-group">
+          <label>Tanggal &amp; Jam CLOSE PO</label>
+          <input type="datetime-local" id="cfgCloseDate" class="form-control">
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div class="form-group">
+          <label>Estimasi Ready / Kirim</label>
+          <input type="text" id="cfgReadyDate" class="form-control" placeholder="Contoh: Kamis, 17 Des 2026">
+        </div>
+        <div class="form-group">
+          <label>Mode Status PO</label>
+          <select id="cfgOverride" class="form-control">
+            <option value="auto">Otomatis Ikuti Tanggal Buka/Tutup</option>
+            <option value="open">Paksa BUKA Sekarang</option>
+            <option value="closed">Paksa TUTUP Sekarang</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Upload Gambar QRIS Merchant (Opsional — untuk ganti gambar QRIS)</label>
+        <input type="file" id="qrisFileInput" accept="image/*" class="form-control" onchange="handleQrisUpload(event)">
+      </div>
+      <div class="form-group">
+        <label>Ganti PIN Mode Penjual</label>
+        <input type="password" id="cfgAdminPin" class="form-control" placeholder="Default: 1234">
+      </div>
+
+      <h3 style="margin:18px 0 10px;">Kelola Status &amp; Harga Menu</h3>
+      <div id="adminMenuEditor"></div>
+
+      <button class="btn-primary" style="width:100%; margin-top:12px; padding:13px;" onclick="saveAllSettings()">
+        💾 Simpan &amp; Terapkan ke Semua Perangkat
+      </button>
+    </div>
+
+    <!-- TAB 3: FINANCE & PRODUCTION -->
+    <div id="tab-finance" class="admin-card" style="display:none;">
+      <h3 style="margin-bottom:10px;">Ringkasan Keuangan &amp; Rekap Produksi</h3>
+      <div class="stat-grid">
+        <div class="stat-box"><small>Total Omzet (Lunas)</small><div id="statIncome">Rp 0</div></div>
+        <div class="stat-box"><small>Total Pengeluaran</small><div id="statExpense">Rp 0</div></div>
+        <div class="stat-box"><small>Laba Bersih</small><div id="statProfit">Rp 0</div></div>
+      </div>
+      <div style="background:var(--cream); padding:12px; border-radius:12px; margin-bottom:14px;">
+        <strong style="font-size:13px;">Rekap Total Item Dipanggang (Pesanan Lunas):</strong>
+        <div id="productionSummary" style="font-size:13px; margin-top:6px;">Belum ada item lunas.</div>
+      </div>
+      <h4 style="margin-bottom:8px;">Catat Pengeluaran Bahan / Operasional</h4>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+        <input type="text" id="expCategory" class="form-control" placeholder="Kategori (misal: Bahan Cokelat)">
+        <input type="number" id="expAmount" class="form-control" placeholder="Nominal (Rp)">
+      </div>
+      <input type="text" id="expNote" class="form-control" placeholder="Keterangan belanja..." style="margin-bottom:8px;">
+      <button class="btn-primary" onclick="addExpense()">+ Tambah Pengeluaran</button>
+      <div id="expenseList" style="margin-top:14px;"></div>
+    </div>
+  </section>
+
+  <!-- FLOATING CART BUTTON -->
+  <button class="floating-cart" id="floatingCartBtn" onclick="openCheckoutModal()">
+    🧺 Keranjang (<span id="cartCount">0</span>) • <span id="cartTotalMini">Rp 0</span>
+  </button>
+
+  <!-- CHECKOUT & QRIS MODAL -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalStepTitle">Keranjang &amp; Data Pembeli</h3>
+          <small id="modalStepSub" style="color:var(--cocoa-soft);">Langkah 1 dari 3</small>
+        </div>
+        <button class="close-btn" onclick="closeCheckoutModal()">✕</button>
+      </div>
+
+      <!-- STEP 1: CART & CUSTOMER FORM -->
+      <div id="step1Form">
+        <div id="cartItemsSummary" style="margin-bottom:12px;"></div>
+        <div class="form-group">
+          <label>Nama Lengkap *</label>
+          <input type="text" id="custName" class="form-control" placeholder="Nama kamu">
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div class="form-group">
+            <label>Username Instagram *</label>
+            <input type="text" id="custIg" class="form-control" placeholder="@username">
+          </div>
+          <div class="form-group">
+            <label>No. WhatsApp / Telp *</label>
+            <input type="tel" id="custWa" class="form-control" placeholder="08xxxxxxxxxx">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Metode Pengambilan *</label>
+          <select id="custMethod" class="form-control" onchange="toggleDeliveryAddress()">
+            <option value="Pickup">Pickup (UGM — Sekitar Jl. Sosiohumaniora)</option>
+            <option value="Delivery">Delivery Area Yogya (+Rp 10.000)</option>
+          </select>
+        </div>
+        <div class="form-group" id="pickupInfoBox">
+          <div style="background:var(--cream); padding:10px; border-radius:10px; font-size:12px;">
+            📍 <strong>Titik Pickup:</strong> UGM — Sekitar Jl. Sosiohumaniora, Bulaksumur, Yogyakarta (detail titik temu diinfokan via DM).
+          </div>
+        </div>
+        <div class="form-group" id="deliveryAddressBox" style="display:none;">
+          <label>Alamat Lengkap &amp; Patokan (Area Yogya) *</label>
+          <textarea id="custAddress" class="form-control" rows="2" placeholder="Tulis alamat lengkap dan patokan..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Catatan Pesanan (Opsional)</label>
+          <input type="text" id="custNotes" class="form-control" placeholder="Misal: request ucapan / jam ambil">
+        </div>
+        <div style="background:var(--cream); padding:12px; border-radius:12px; margin-bottom:12px; font-weight:700; display:flex; justify-content:space-between;">
+          <span>Total Pembayaran</span>
+          <span id="checkoutGrandTotal">Rp 0</span>
+        </div>
+        <button class="btn-primary" style="width:100%; padding:13px;" onclick="proceedToQRIS()">
+          Lanjut ke Pembayaran QRIS →
+        </button>
+      </div>
+
+      <!-- STEP 2: QRIS 30 MINUTES -->
+      <div id="step2QRIS" style="display:none; text-align:center;">
+        <div class="timer-pill">⏳ Batas Waktu Bayar: <span id="qrisTimerText">30:00</span></div>
+        <div class="qris-frame">
+          <div style="font-size:11px; font-weight:700; color:#00AED6; letter-spacing:0.5px;">QRIS STANDAR NASIONAL</div>
+          <div style="font-weight:700; font-size:13px; margin-top:4px;">ELROI AZAZEL YESHUA DAMA</div>
+          <div style="font-size:11px; color:#666;">NMID: ID1026494016433 • A01</div>
+          <div class="qris-img-box" id="qrisRenderContainer"></div>
+          <div style="background:var(--cream); padding:10px; border-radius:10px; margin-top:8px;">
+            <small style="display:block; font-size:11px;">Total Nominal yang Harus Dibayar:</small>
+            <strong style="font-size:20px; color:var(--cocoa-dark);" id="qrisAmountDisplay">Rp 0</strong>
+          </div>
+        </div>
+        <p style="font-size:12px; color:var(--cocoa-soft); margin-bottom:10px;">
+          Scan QRIS di atas melalui GoPay, BCA, Mandiri, BNI, BRI, Dana, OVO, atau ShopeePay. Setelah berhasil bayar, tekan tombol konfirmasi di bawah:
+        </p>
+        <button class="btn-green" onclick="confirmPaymentSuccess()">
+          ✅ Saya Sudah Bayar / Konfirmasi Pembayaran QRIS
+        </button>
+      </div>
+
+      <!-- STEP 3: THANK YOU & IG DM RECEIPT -->
+      <div id="step3Receipt" style="display:none; text-align:center;">
+        <div class="check-pop">🎉🤎</div>
+        <h3 style="color:var(--green); font-size:20px; margin-top:4px;">Terima Kasih! Pesanan Lunas</h3>
+        <p style="font-size:12.5px; color:var(--cocoa-soft); margin-top:4px;">
+          Pesananmu sudah masuk ke sistem CochoDam. Klik tombol di bawah untuk menyalin struk otomatis dan mengirimkannya ke DM <strong>@cochodam</strong>:
+        </p>
+        <div class="receipt-preview" id="finalReceiptText" style="text-align:left;"></div>
+        <button class="btn-ig" onclick="copyAndOpenIG()">
+          📸 Salin Rincian &amp; Buka DM @cochodam
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIN MODAL FOR SELLER MODE -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal-card" style="max-width:340px; text-align:center;">
+      <div class="modal-header">
+        <h3>Akses Penjual CochoDam</h3>
+        <button class="close-btn" onclick="document.getElementById('pinModal').classList.remove('active')">✕</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--cocoa-soft); margin-bottom:12px;">Masukkan PIN Admin untuk mengelola PO &amp; pesanan.</p>
+      <input type="password" id="pinInput" class="form-control" placeholder="PIN (default: 1234)" style="text-align:center; font-size:18px; letter-spacing:4px; margin-bottom:12px;">
+      <button class="btn-primary" style="width:100%;" onclick="verifyAdminPin()">Masuk Dashboard</button>
+    </div>
+  </div>
+
+  <footer>
+    Ikuti kami di Instagram <a href="https://instagram.com/cochodam" target="_blank">@cochodam</a> • Freshly baked in Sleman, Yogyakarta
+  </footer>
+
+  <script>
+    // URL Web App Google Apps Script terpusat (sudah tertanam permanen untuk semua perangkat)
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbw74xh6Mq7VHnoo5opzE8HBYqdv8E42wWlf_OQhZqsv7r7oXBRYbI-fuNh0AwHGuPsL2g/exec";
+
+    const DEFAULT_PRODUCTS = [
+      { id: 'sb-ori', name: 'Original Salt Bread', price: 9000, desc: 'Roti mentega lembut dengan taburan sea salt gurih renyah di bagian bawah.', emoji: '🥐', badge: '', available: true },
+      { id: 'sb-almond', name: 'White Almond Salt Bread', price: 13000, desc: 'Salt bread lembut berlapis glaze cokelat putih manis dan irisan almond panggang.', emoji: '🤍', badge: 'Best Seller!', available: true },
+      { id: 'sb-greentea', name: 'Choco Greentea Salt Bread', price: 13000, desc: 'Perpaduan aroma matcha/greentea premium dengan taburan remah dark chocolate.', emoji: '🍵', badge: '', available: true },
+      { id: 'sb-velvet', name: 'Choco Velvet Salt Bread', price: 13000, desc: 'Salt bread cokelat pekat dengan taburan cocoa powder melimpah.', emoji: '🍫', badge: '', available: true },
+      { id: 'br-9', name: 'Fudgy Brownies (Sekat 9)', price: 25000, desc: 'Fudgy brownies shiny crust isi 9 potong dengan variasi topping almond, chocochip & lotus.', emoji: '🟫', badge: 'Favorit', available: true },
+      { id: 'br-4', name: 'Fudgy Brownies (Sekat 4)', price: 12000, desc: 'Porsi pas isi 4 potong fudgy brownies pekat yang lumer di mulut.', emoji: '🤎', badge: '', available: true },
+      { id: 'cookies', name: 'Soft Cookies', price: 7000, desc: 'Chewy soft cookies dengan lelehan cokelat di tengah (segera hadir di batch berikutnya!).', emoji: '🍪', badge: 'Coming Soon', available: false }
+    ];
+
+    let state = {
+      config: JSON.parse(localStorage.getItem('cd_config')) || {
+        batchName: 'PO BATCH #1 — COCHODAM',
+        openDate: '2026-12-08T00:00',
+        closeDate: '2026-12-13T23:59',
+        readyDate: 'Kamis, 17 Des 2026',
+        override: 'auto',
+        adminPin: '1234',
+        qrisCustomDataUrl: ''
+      },
+      products: JSON.parse(localStorage.getItem('cd_products')) || DEFAULT_PRODUCTS,
+      cart: {},
+      orders: JSON.parse(localStorage.getItem('cd_orders')) || [],
+      expenses: JSON.parse(localStorage.getItem('cd_expenses')) || [],
+      currentOrder: null,
+      soundEnabled: true,
+      timerInterval: null
+    };
+
+    // Web Audio API Soft Sound Effects
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playTone(freq, type = 'sine', duration = 0.12, gainVal = 0.12) {
+      if (!state.soundEnabled) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+    function playPop() { playTone(540, 'sine', 0.1, 0.12); }
+    function playSoftClick() { playTone(340, 'triangle', 0.08, 0.08); }
+    function playSuccessChime() {
+      playTone(523.25, 'sine', 0.18, 0.14);
+      setTimeout(() => playTone(659.25, 'sine', 0.18, 0.14), 110);
+      setTimeout(() => playTone(783.99, 'sine', 0.35, 0.16), 220);
+    }
+
+    document.getElementById('soundToggle').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('soundToggle').textContent = state.soundEnabled ? '🔊' : '🔇';
+      if (state.soundEnabled) playPop();
+    });
+
+    function triggerConfetti() {
+      const colors = ['#593421', '#9BB0D4', '#D99B26', '#2E7D32', '#E57373'];
+      for (let i = 0; i < 36; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.backgroundColor = colors[i % colors.length];
+        el.style.animationDelay = (Math.random() * 0.6) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3000);
+      }
+    }
+
+    const rp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+
+    function getPOStatus() {
+      const cfg = state.config;
+      if (cfg.override === 'open') return { isOpen: true, label: 'PO SEDANG DIBUKA', cls: 'status-open' };
+      if (cfg.override === 'closed') return { isOpen: false, label: 'PO DITUTUP', cls: 'status-closed' };
+
+      const now = new Date();
+      const openD = cfg.openDate ? new Date(cfg.openDate) : null;
+      const closeD = cfg.closeDate ? new Date(cfg.closeDate) : null;
+
+      if (openD && now < openD) return { isOpen: false, label: 'SEGERA DIBUKA', cls: 'status-upcoming' };
+      if (closeD && now > closeD) return { isOpen: false, label: 'PO SUDAH DITUTUP', cls: 'status-closed' };
+      return { isOpen: true, label: 'PO SEDANG DIBUKA', cls: 'status-open' };
+    }
+
+    function renderPOBanner() {
+      const cfg = state.config;
+      const status = getPOStatus();
+      document.getElementById('poBatchTitle').textContent = cfg.batchName || 'PO COCHODAM';
+      const fmt = (iso) => {
+        if (!iso) return '-';
+        const d = new Date(iso);
+        return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) + ' ' +
+               d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      };
+      document.getElementById('poScheduleText').textContent =
+        `Periode Order: ${fmt(cfg.openDate)} – ${fmt(cfg.closeDate)} • Ready/Kirim: ${cfg.readyDate}`;
+      const badge = document.getElementById('poStatusBadge');
+      badge.textContent = status.label;
+      badge.className = 'status-badge ' + status.cls;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const poOpen = getPOStatus().isOpen;
+      grid.innerHTML = '';
+
+      state.products.forEach((p, idx) => {
+        const qty = state.cart[p.id] || 0;
+        const canOrder = poOpen && p.available;
+        const card = document.createElement('div');
+        card.className = 'card' + (!p.available ? ' locked' : '');
+        card.style.animationDelay = (idx * 0.05) + 's';
+
+        let badgeHtml = '';
+        if (!p.available) badgeHtml = `<span class="card-badge soon">Belum Tersedia • Coming Soon</span>`;
+        else if (p.badge) badgeHtml = `<span class="card-badge">${p.badge}</span>`;
+
+        card.innerHTML = `
+          ${badgeHtml}
+          <div>
+            <div class="card-img-wrap">
+              <div class="pastry-art">${p.emoji || '🥐'}</div>
+            </div>
+            <div class="card-title">${p.name}</div>
+            <div class="card-desc">${p.desc}</div>
+          </div>
+          <div>
+            <div class="card-price">${rp(p.price)}</div>
+            <div class="btn-row">
+              <button class="btn-primary" ${!canOrder ? 'disabled' : ''} onclick="updateCart('${p.id}', 1)">
+                ${!p.available ? 'Belum Bisa Dipesan' : (!poOpen ? 'PO Ditutup' : '+ Tambah')}
+              </button>
+              ${canOrder && qty > 0 ? `
+                <div class="qty-box">
+                  <button class="qty-btn" onclick="updateCart('${p.id}', -1)">−</button>
+                  <span class="qty-val">${qty}</span>
+                  <button class="qty-btn" onclick="updateCart('${p.id}', 1)">+</button>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      updateFloatingCart();
+    }
+
+    function updateCart(productId, delta) {
+      if (!getPOStatus().isOpen) return;
+      const prod = state.products.find(x => x.id === productId);
+      if (!prod || !prod.available) return;
+
+      const nextQty = (state.cart[productId] || 0) + delta;
+      if (nextQty <= 0) delete state.cart[productId];
+      else state.cart[productId] = nextQty;
+
+      delta > 0 ? playPop() : playSoftClick();
+      renderProducts();
+
+      const btn = document.getElementById('floatingCartBtn');
+      btn.classList.remove('bounce');
+      void btn.offsetWidth;
+      btn.classList.add('bounce');
+    }
+
+    function getCartTotals() {
+      let count = 0, subtotal = 0, items = [];
+      Object.keys(state.cart).forEach(id => {
+        const p = state.products.find(x => x.id === id);
+        if (p && state.cart[id] > 0) {
+          const q = state.cart[id];
+          count += q;
+          subtotal += p.price * q;
+          items.push({ id: p.id, name: p.name, price: p.price, qty: q });
+        }
+      });
+      return { count, subtotal, items };
+    }
+
+    function updateFloatingCart() {
+      const { count, subtotal } = getCartTotals();
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('cartTotalMini').textContent = rp(subtotal);
+    }
+
+    function openCheckoutModal() {
+      if (!getPOStatus().isOpen) {
+        alert('Maaf, periode Pre-Order saat ini sedang ditutup.');
+        return;
+      }
+      const { count } = getCartTotals();
+      if (count === 0) {
+        alert('Keranjangmu masih kosong. Pilih produk dulu yuk!');
+        return;
+      }
+      showStep(1);
+      renderCheckoutSummary();
+      document.getElementById('checkoutModal').classList.add('active');
+    }
+
+    function closeCheckoutModal() {
+      clearInterval(state.timerInterval);
+      document.getElementById('checkoutModal').classList.remove('active');
+    }
+
+    function showStep(step) {
+      document.getElementById('step1Form').style.display = step === 1 ? 'block' : 'none';
+      document.getElementById('step2QRIS').style.display = step === 2 ? 'block' : 'none';
+      document.getElementById('step3Receipt').style.display = step === 3 ? 'block' : 'none';
+      const titles = {
+        1: ['Keranjang & Data Pembeli', 'Langkah 1 dari 3 • Lengkapi data pesanan'],
+        2: ['Pembayaran QRIS', 'Langkah 2 dari 3 • Wajib bayar dalam 30 menit'],
+        3: ['Pesanan Terkonfirmasi', 'Langkah 3 dari 3 • Kirim struk ke DM @cochodam']
+      };
+      document.getElementById('modalStepTitle').textContent = titles[step][0];
+      document.getElementById('modalStepSub').textContent = titles[step][1];
+    }
+
+    function toggleDeliveryAddress() {
+      const isDeliv = document.getElementById('custMethod').value === 'Delivery';
+      document.getElementById('deliveryAddressBox').style.display = isDeliv ? 'block' : 'none';
+      document.getElementById('pickupInfoBox').style.display = isDeliv ? 'none' : 'block';
+      renderCheckoutSummary();
+    }
+
+    function renderCheckoutSummary() {
+      const { subtotal, items } = getCartTotals();
+      const isDeliv = document.getElementById('custMethod').value === 'Delivery';
+      const shipping = isDeliv ? 10000 : 0;
+      const grand = subtotal + shipping;
+
+      document.getElementById('cartItemsSummary').innerHTML = items.map(it =>
+        `<div style="display:flex; justify-content:space-between; font-size:13px; padding:4px 0; border-bottom:1px dashed var(--border);">
+          <span>${it.qty}x ${it.name}</span>
+          <strong>${rp(it.price * it.qty)}</strong>
+        </div>`
+      ).join('');
+      document.getElementById('checkoutGrandTotal').textContent = rp(grand);
+    }
+
+    function proceedToQRIS() {
+      const name = document.getElementById('custName').value.trim();
+      const ig = document.getElementById('custIg').value.trim();
+      const wa = document.getElementById('custWa').value.trim();
+      const method = document.getElementById('custMethod').value;
+      const addr = document.getElementById('custAddress').value.trim();
+      const notes = document.getElementById('custNotes').value.trim();
+
+      if (!name || !ig || !wa) {
+        alert('Mohon lengkapi Nama, Username Instagram, dan Nomor WhatsApp ya.');
+        return;
+      }
+      if (method === 'Delivery' && !addr) {
+        alert('Mohon isi alamat lengkap pengiriman.');
+        return;
+      }
+
+      const { subtotal, items } = getCartTotals();
+      const shippingFee = method === 'Delivery' ? 10000 : 0;
+      const total = subtotal + shippingFee;
+      const orderId = 'CD-' + Math.floor(100000 + Math.random() * 900000);
+
+      state.currentOrder = {
+        id: orderId,
+        batchName: state.config.batchName,
+        createdAt: new Date().toLocaleString('id-ID'),
+        customerName: name,
+        instagram: ig.startsWith('@') ? ig : '@' + ig,
+        whatsapp: wa,
+        deliveryMethod: method,
+        address: method === 'Pickup' ? 'UGM — Sekitar Jl. Sosiohumaniora, Bulaksumur, Yogyakarta' : addr,
+        items: items,
+        itemsSummary: items.map(i => `${i.qty}x ${i.name}`).join(', '),
+        subtotal: subtotal,
+        shippingFee: shippingFee,
+        total: total,
+        paymentStatus: 'PENDING',
+        productionStatus: 'Antrean',
+        notes: notes
+      };
+
+      document.getElementById('qrisAmountDisplay').textContent = rp(total);
+      renderQRISGraphic(orderId, total);
+      startQrisCountdown(30 * 60);
+      showStep(2);
+      playPop();
+    }
+
+    function renderQRISGraphic(orderId, total) {
+      const box = document.getElementById('qrisRenderContainer');
+      if (state.config.qrisCustomDataUrl) {
+        box.innerHTML = `<img src="${state.config.qrisCustomDataUrl}" alt="QRIS CochoDam">`;
+        return;
+      }
+      const seedStr = `ID1026494016433|ELROI AZAZEL YESHUA DAMA|${orderId}|${total}`;
+      let hash = 0;
+      for (let i = 0; i < seedStr.length; i++) hash = ((hash << 5) - hash) + seedStr.charCodeAt(i);
+      const size = 25;
+      let rects = '';
+      const isFinder = (r, c) =>
+        (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (isFinder(r, c)) continue;
+          const v = Math.abs(Math.sin(hash + r * 31 + c * 17));
+          if (v > 0.48) rects += `<rect x="${c}" y="${r}" width="1" height="1" fill="#111"/>`;
+        }
+      }
+      const finder = (x, y) => `
+        <rect x="${x}" y="${y}" width="7" height="7" fill="#111"/>
+        <rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#FFF"/>
+        <rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#111"/>
+      `;
+      box.innerHTML = `
+        <svg viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">
+          <rect width="${size}" height="${size}" fill="#FFF"/>
+          ${finder(0, 0)}${finder(size - 7, 0)}${finder(0, size - 7)}
+          ${rects}
+        </svg>
+      `;
+    }
+
+    function startQrisCountdown(seconds) {
+      clearInterval(state.timerInterval);
+      let rem = seconds;
+      const tick = () => {
+        const m = String(Math.floor(rem / 60)).padStart(2, '0');
+        const s = String(rem % 60).padStart(2, '0');
+        document.getElementById('qrisTimerText').textContent = `${m}:${s}`;
+        if (rem <= 0) {
+          clearInterval(state.timerInterval);
+          alert('Waktu pembayaran 30 menit telah habis. Silakan ulangi pemesanan.');
+          closeCheckoutModal();
+        }
+        rem--;
+      };
+      tick();
+      state.timerInterval = setInterval(tick, 1000);
+    }
+
+    async function confirmPaymentSuccess() {
+      clearInterval(state.timerInterval);
+      const o = state.currentOrder;
+      if (!o) return;
+      o.paymentStatus = 'LUNAS';
+
+      state.orders.unshift(o);
+      localStorage.setItem('cd_orders', JSON.stringify(state.orders));
+      state.cart = {};
+      renderProducts();
+
+      const itemLines = o.items.map(i => `• ${i.qty}x ${i.name} (${rp(i.price * i.qty)})`).join('\n');
+      const receipt =
+`Halo @cochodam! Saya sudah melakukan pembayaran PO:
+
+No. Pesanan: ${o.id}
+Batch: ${o.batchName}
+Status Bayar: LUNAS (QRIS)
+Nama: ${o.customerName}
+Instagram: ${o.instagram}
+No. WA: ${o.whatsapp}
+Metode: ${o.deliveryMethod}
+${o.deliveryMethod === 'Pickup' ? 'Titik Pickup' : 'Alamat Kirim'}: ${o.address}
+Estimasi Ready: ${state.config.readyDate}
+
+Rincian Pesanan:
+${itemLines}
+Total Bayar: ${rp(o.total)}${o.notes ? '\nCatatan: ' + o.notes : ''}`;
+
+      document.getElementById('finalReceiptText').textContent = receipt;
+      showStep(3);
+      playSuccessChime();
+      triggerConfetti();
+
+      try {
+        await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'CREATE_ORDER', order: o })
+        });
+      } catch (err) { console.warn('Sync order error:', err); }
+    }
+
+    function copyAndOpenIG() {
+      const txt = document.getElementById('finalReceiptText').textContent;
+      navigator.clipboard.writeText(txt).catch(() => {});
+      alert('Rincian struk berhasil disalin! Kamu akan diarahkan ke DM @cochodam, tinggal Paste & Kirim ya.');
+      window.open('https://ig.me/m/cochodam', '_blank');
+    }
+
+    // Mode Penjual Rahasia (5x tap logo / ?admin=1)
+    let logoTapCount = 0, logoTapTimer = null;
+    document.getElementById('secretLogoTrigger').addEventListener('click', () => {
+      logoTapCount++;
+      clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 2500);
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        document.getElementById('pinModal').classList.add('active');
+      }
+    });
+
+    if (new URLSearchParams(window.location.search).get('admin') === '1') {
+      document.getElementById('pinModal').classList.add('active');
+    }
+
+    function verifyAdminPin() {
+      const val = document.getElementById('pinInput').value;
+      if (val === (state.config.adminPin || '1234')) {
+        document.getElementById('pinModal').classList.remove('active');
+        document.getElementById('pinInput').value = '';
+        enterAdminMode();
+      } else {
+        alert('PIN salah!');
+      }
+    }
+
+    function enterAdminMode() {
+      document.getElementById('buyerView').style.display = 'none';
+      document.getElementById('floatingCartBtn').style.display = 'none';
+      document.getElementById('adminView').classList.add('active');
+      populateAdminForms();
+      syncFromCloud(true);
+    }
+
+    function exitAdminMode() {
+      document.getElementById('adminView').classList.remove('active');
+      document.getElementById('buyerView').style.display = 'block';
+      document.getElementById('floatingCartBtn').style.display = 'flex';
+      renderPOBanner();
+      renderProducts();
+    }
+
+    function switchAdminTab(tabName, btnEl) {
+      ['orders', 'schedule', 'finance'].forEach(t => {
+        document.getElementById('tab-' + t).style.display = t === tabName ? 'block' : 'none';
+      });
+      document.querySelectorAll('.admin-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+    }
+
+    function populateAdminForms() {
+      document.getElementById('cfgBatchName').value = state.config.batchName || '';
+      document.getElementById('cfgOpenDate').value = state.config.openDate || '';
+      document.getElementById('cfgCloseDate').value = state.config.closeDate || '';
+      document.getElementById('cfgReadyDate').value = state.config.readyDate || '';
+      document.getElementById('cfgOverride').value = state.config.override || 'auto';
+      document.getElementById('cfgAdminPin').value = state.config.adminPin || '1234';
+
+      const editor = document.getElementById('adminMenuEditor');
+      editor.innerHTML = state.products.map((p, i) => `
+        <div style="display:grid; grid-template-columns:2fr 1fr 1fr; gap:8px; margin-bottom:8px; align-items:center;">
+          <input type="text" id="prodName_${i}" class="form-control" value="${p.name}">
+          <input type="number" id="prodPrice_${i}" class="form-control" value="${p.price}">
+          <select id="prodAvail_${i}" class="form-control">
+            <option value="true" ${p.available ? 'selected' : ''}>Aktif</option>
+            <option value="false" ${!p.available ? 'selected' : ''}>Coming Soon</option>
+          </select>
+        </div>
+      `).join('');
+
+      renderAdminOrders();
+      renderAdminFinance();
+    }
+
+    function handleQrisUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        state.config.qrisCustomDataUrl = e.target.result;
+        alert('Gambar QRIS siap disimpan! Klik tombol Simpan di bawah.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function saveAllSettings() {
+      state.config.batchName = document.getElementById('cfgBatchName').value;
+      state.config.openDate = document.getElementById('cfgOpenDate').value;
+      state.config.closeDate = document.getElementById('cfgCloseDate').value;
+      state.config.readyDate = document.getElementById('cfgReadyDate').value;
+      state.config.override = document.getElementById('cfgOverride').value;
+      state.config.adminPin = document.getElementById('cfgAdminPin').value || '1234';
+
+      state.products.forEach((p, i) => {
+        p.name = document.getElementById(`prodName_${i}`).value;
+        p.price = Number(document.getElementById(`prodPrice_${i}`).value) || p.price;
+        p.available = document.getElementById(`prodAvail_${i}`).value === 'true';
+      });
+
+      localStorage.setItem('cd_config', JSON.stringify(state.config));
+      localStorage.setItem('cd_products', JSON.stringify(state.products));
+
+      try {
+        await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'SAVE_CONFIG',
+            config: { poConfig: state.config, products: state.products }
+          })
+        });
+        alert('Pengaturan berhasil disimpan & disinkronkan ke semua perangkat!');
+      } catch (err) {
+        alert('Tersimpan lokal, namun gagal sinkron ke Google Sheets. Periksa koneksi internet.');
+      }
+      renderPOBanner();
+      renderProducts();
+    }
+
+    function renderAdminOrders() {
+      const box = document.getElementById('adminOrdersList');
+      if (!state.orders.length) {
+        box.innerHTML = '<p style="font-size:13px; color:var(--cocoa-soft);">Belum ada pesanan masuk.</p>';
+        return;
+      }
+      box.innerHTML = state.orders.map(o => `
+        <div class="order-item">
+          <div style="display:flex; justify-content:space-between; font-weight:700; font-size:13.5px;">
+            <span>${o.id} • ${o.customerName} (${o.instagram})</span>
+            <span style="color:var(--green);">${o.paymentStatus}</span>
+          </div>
+          <div style="font-size:12px; color:var(--cocoa-soft); margin:4px 0;">
+            WA: ${o.whatsapp} • ${o.deliveryMethod} (${o.address})
+          </div>
+          <div style="font-size:13px; margin:4px 0;"><strong>Order:</strong> ${o.itemsSummary} — <strong>${rp(o.total)}</strong></div>
+          <div style="display:flex; gap:8px; margin-top:8px; align-items:center;">
+            <small>Status Produksi:</small>
+            <select class="form-control" style="width:auto; padding:5px 10px; font-size:12px;" onchange="updateOrderProdStatus('${o.id}', this.value)">
+              <option ${o.productionStatus === 'Antrean' ? 'selected' : ''}>Antrean</option>
+              <option ${o.productionStatus === 'Dipanggang' ? 'selected' : ''}>Dipanggang</option>
+              <option ${o.productionStatus === 'Siap Ambil/Kirim' ? 'selected' : ''}>Siap Ambil/Kirim</option>
+              <option ${o.productionStatus === 'Selesai' ? 'selected' : ''}>Selesai</option>
+            </select>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function updateOrderProdStatus(orderId, newStatus) {
+      const o = state.orders.find(x => x.id === orderId);
+      if (o) o.productionStatus = newStatus;
+      localStorage.setItem('cd_orders', JSON.stringify(state.orders));
+      await fetch(GAS_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'UPDATE_ORDER_STATUS', orderId, productionStatus: newStatus })
+      }).catch(() => {});
+    }
+
+    function renderAdminFinance() {
+      const paidOrders = state.orders.filter(o => o.paymentStatus === 'LUNAS');
+      const income = paidOrders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+      const expense = state.expenses.reduce((sum, e) => sum + Number(e.amount || 0), 0);
+      document.getElementById('statIncome').textContent = rp(income);
+      document.getElementById('statExpense').textContent = rp(expense);
+      document.getElementById('statProfit').textContent = rp(income - expense);
+
+      const bakeMap = {};
+      paidOrders.forEach(o => (o.items || []).forEach(it => {
+        bakeMap[it.name] = (bakeMap[it.name] || 0) + Number(it.qty || 0);
+      }));
+      const bakeKeys = Object.keys(bakeMap);
+      document.getElementById('productionSummary').innerHTML = bakeKeys.length
+        ? bakeKeys.map(k => `• ${k}: <strong>${bakeMap[k]} pcs</strong>`).join('<br>')
+        : 'Belum ada pesanan lunas.';
+
+      document.getElementById('expenseList').innerHTML = state.expenses.map(ex => `
+        <div style="display:flex; justify-content:space-between; font-size:12.5px; padding:6px 0; border-bottom:1px dashed var(--border);">
+          <span>${ex.date} — <strong>${ex.category}</strong> (${ex.note})</span>
+          <span style="color:var(--red); font-weight:700;">-${rp(ex.amount)}</span>
+        </div>
+      `).join('');
+    }
+
+    async function addExpense() {
+      const category = document.getElementById('expCategory').value.trim();
+      const amount = Number(document.getElementById('expAmount').value);
+      const note = document.getElementById('expNote').value.trim();
+      if (!category || !amount) return alert('Isi kategori dan nominal pengeluaran.');
+
+      const ex = {
+        id: 'EXP-' + Date.now(),
+        date: new Date().toLocaleDateString('id-ID'),
+        category, amount, note: note || '-'
+      };
+      state.expenses.unshift(ex);
+      localStorage.setItem('cd_expenses', JSON.stringify(state.expenses));
+      document.getElementById('expCategory').value = '';
+      document.getElementById('expAmount').value = '';
+      document.getElementById('expNote').value = '';
+      renderAdminFinance();
+
+      await fetch(GAS_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'ADD_EXPENSE', expense: ex })
+      }).catch(() => {});
+    }
+
+    async function syncFromCloud(isAdmin = false) {
+      const ind = document.getElementById('syncIndicator');
+      if (ind) ind.textContent = 'Status Sync: Menyinkronkan dengan Google Sheets...';
+      try {
+        const res = await fetch(`${GAS_URL}?mode=${isAdmin ? 'admin' : 'public'}`);
+        const data = await res.json();
+        if (data.ok) {
+          if (data.config && data.config.poConfig) {
+            state.config = { ...state.config, ...data.config.poConfig };
+            localStorage.setItem('cd_config', JSON.stringify(state.config));
+          }
+          if (data.config && data.config.products) {
+            state.products = data.config.products;
+            localStorage.setItem('cd_products', JSON.stringify(state.products));
+          }
+          if (isAdmin && Array.isArray(data.orders)) {
+            state.orders = data.orders;
+            localStorage.setItem('cd_orders', JSON.stringify(state.orders));
+          }
+          if (isAdmin && Array.isArray(data.expenses)) {
+            state.expenses = data.expenses;
+            localStorage.setItem('cd_expenses', JSON.stringify(state.expenses));
+          }
+          renderPOBanner();
+          renderProducts();
+          if (isAdmin) {
+            populateAdminForms();
+            if (ind) ind.textContent = 'Status Sync: Terhubung & Terbaru (' + new Date().toLocaleTimeString('id-ID') + ')';
+          }
+        }
+      } catch (err) {
+        if (ind) ind.textContent = 'Status Sync: Gagal memuat dari Google Sheets';
+      }
+    }
+
+    // INIT
+    renderPOBanner();
+    renderProducts();
+    syncFromCloud(false);
+  </script>
+</body>
+</html>
